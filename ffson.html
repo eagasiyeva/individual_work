@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>The Planets</title>
+</head>
+<body>
+<style>
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+
+body {
+background-color: #070724;
+color: white;
+font-family: Arial, sans-serif;
+min-height: 100vh;
+}
+
+header {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 20px 40px;
+border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.logo {
+font-size: 22px;
+font-weight: bold;
+letter-spacing: 3px;
+}
+
+nav {
+display: flex;
+gap: 25px;
+}
+
+nav a {
+color: rgba(255, 255, 255, 0.6);
+text-decoration: none;
+font-size: 12px;
+letter-spacing: 2px;
+font-weight: bold;
+cursor: pointer;
+}
+
+nav a:hover,
+nav a.active {
+color: white;
+}
+
+main {
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 60px;
+padding: 60px 40px;
+max-width: 1100px;
+margin: 0 auto;
+}
+
+.planet-image-area {
+flex: 1;
+display: flex;
+justify-content: center;
+}
+
+.planet-image-area img {
+width: 300px;
+height: 300px;
+border-radius: 50%;
+object-fit: cover;
+}
+
+.planet-info {
+flex: 1;
+display: flex;
+flex-direction: column;
+gap: 20px;
+}
+
+.planet-info h1 {
+font-size: 60px;
+letter-spacing: 3px;
+}
+
+.planet-info p {
+font-size: 14px;
+line-height: 1.8;
+color: rgba(255, 255, 255, 0.7);
+}
+
+.source a {
+color: white;
+font-weight: bold;
+}
+
+.tabs {
+display: flex;
+flex-direction: column;
+gap: 12px;
+}
+
+.tab-btn {
+display: flex;
+align-items: center;
+gap: 15px;
+padding: 14px 20px;
+background: transparent;
+border: 1px solid rgba(255, 255, 255, 0.3);
+color: white;
+font-size: 12px;
+font-weight: bold;
+letter-spacing: 2px;
+cursor: pointer;
+text-align: left;
+}
+
+.tab-btn span {
+color: rgba(255, 255, 255, 0.5);
+font-size: 11px;
+}
+
+.tab-btn:hover {
+background: rgba(255, 255, 255, 0.1);
+}
+
+.stats {
+display: flex;
+gap: 20px;
+padding: 0 40px 60px;
+max-width: 1100px;
+margin: 0 auto;
+}
+
+.stat-box {
+flex: 1;
+border: 1px solid rgba(255, 255, 255, 0.2);
+padding: 20px 25px;
+}
+
+.stat-label {
+font-size: 11px;
+font-weight: bold;
+letter-spacing: 2px;
+color: rgba(255, 255, 255, 0.5);
+margin-bottom: 8px;
+}
+
+.stat-value {
+font-size: 26px;
+font-weight: bold;
+}
+
+@media (max-width: 768px) {
+header {
+flex-direction: column;
+gap: 15px;
+padding: 20px;
+}
+nav {
+flex-wrap: wrap;
+justify-content: center;
+gap: 12px;
+}
+main {
+flex-direction: column;
+padding: 40px 20px;
+gap: 30px;
+text-align: center;
+}
+.planet-info {
+align-items: center;
+}
+.planet-info h1 {
+font-size: 40px;
+}
+.stats {
+flex-wrap: wrap;
+padding: 0 20px 40px;
+}
+.stat-box {
+flex: 1 1 40%;
+}
+}
+
+@media (max-width: 480px) {
+.planet-image-area img {
+width: 180px;
+height: 180px;
+}
+.planet-info h1 {
+font-size: 30px;
+}
+.stat-box {
+flex: 1 1 100%;
+}
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+--bg: #070724;
+--bg-card: #0d0e3f;
+--border: rgba(255,255,255,0.15);
+--white: #ffffff;
+--grey: #838391;
+--font-head: 'Antonio', sans-serif;
+--font-body: 'League Spartan', sans-serif;
+
+--color-mercury: #def4fc;
+--color-venus: #f7cc7f;
+--color-earth: #545bfe;
+--color-mars: #ff6a45;
+--color-jupiter: #ecad7a;
+--color-saturn: #fccb6b;
+--color-uranus: #65f0d5;
+--color-neptune: #497efa;
+
+--accent: var(--color-earth);
+}
+
+html, body {
+width: 100%; min-height: 100vh;
+background-color: var(--bg);
+color: var(--white);
+font-family: var(--font-body);
+overflow-x: hidden;
+}
+
+
+#stars {
+position: fixed; inset: 0;
+width: 100%; height: 100%;
+z-index: 0;
+pointer-events: none;
+}
+
+
+header, main { position: relative; z-index: 1; }
+
+
+.navbar {
+display: flex;
+align-items: center;
+justify-content: space-between;
+padding: 0 2rem;
+height: 68px;
+border-bottom: 1px solid var(--border);
+}
+
+.nav-logo {
+font-family: var(--font-head);
+font-size: 1.4rem;
+letter-spacing: 4px;
+color: var(--white);
+white-space: nowrap;
+flex-shrink: 0;
+}
+
+.nav-links {
+display: flex;
+gap: 2rem;
+align-items: center;
+}
+
+.nav-item {
+display: flex;
+align-items: center;
+gap: 6px;
+font-family: var(--font-body);
+font-size: .7rem;
+font-weight: 700;
+letter-spacing: 2px;
+color: var(--grey);
+text-decoration: none;
+text-transform: uppercase;
+transition: color .2s;
+cursor: pointer;
+}
+
+.nav-item:hover,
+.nav-item.active { color: var(--white); }
+
+.nav-item .dot {
+width: 20px; height: 20px;
+border-radius: 50%;
+display: none; 
+
+
+.hamburger {
+display: none;
+flex-direction: column;
+gap: 5px;
+background: none;
+border: none;
+cursor: pointer;
+padding: 4px;
+}
+.hamburger span {
+display: block;
+width: 24px; height: 2px;
+background: var(--white);
+border-radius: 2px;
+transition: .3s;
+}
+
+.main-content {
+max-width: 1200px;
+margin: 0 auto;
+padding: 0 2rem 3rem;
+}
+
+
+.planet-section {
+display: grid;
+grid-template-columns: 1fr 380px;
+align-items: center;
+gap: 2rem;
+min-height: 500px;
+padding: 4rem 0 2rem;
+}
+
+.planet-image-wrap {
+display: flex;
+justify-content: center;
+align-items: center;
+position: relative;
+}
+
+.planet-img {
+width: 290px;
+height: 290px;
+border-radius: 50%;
+background-size: cover;
+background-position: center;
+box-shadow: 0 0 80px rgba(84,91,254,0.35);
+transition: background-image .4s ease, transform .6s ease;
+animation: float 6s ease-in-out infinite;
+}
+
+.geology-img {
+position: absolute;
+bottom: -30px;
+left: 50%;
+transform: translateX(-50%);
+width: 120px;
+height: 150px;
+background-size: contain;
+background-repeat: no-repeat;
+background-position: center;
+display: none;
+animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+0%,100% { transform: translateY(0); }
+50% { transform: translateY(-18px); }
+}
+
+
+.planet-info { display: flex; flex-direction: column; gap: 1.5rem; }
+
+.planet-name {
+font-family: var(--font-head);
+font-size: clamp(3rem, 6vw, 5rem);
+font-weight: 500;
+letter-spacing: 2px;
+line-height: 1;
+}
+
+.planet-desc {
+font-size: .875rem;
+line-height: 1.8;
+color: rgba(255,255,255,0.75);
+max-width: 340px;
+}
+
+.planet-source {
+font-size: .8rem;
+color: var(--grey);
+}
+.planet-source a {
+color: var(--white);
+font-weight: 700;
+display: inline-flex;
+align-items: center;
+gap: 4px;
+}
+
+
+.tab-buttons {
+display: flex;
+flex-direction: column;
+gap: .75rem;
+}
+
+.tab-btn {
+display: flex;
+align-items: center;
+gap: 1rem;
+padding: .9rem 1.5rem;
+background: transparent;
+border: 1px solid var(--border);
+color: var(--white);
+font-family: var(--font-body);
+font-size: .75rem;
+font-weight: 700;
+letter-spacing: 2.5px;
+text-align: left;
+cursor: pointer;
+transition: background .25s, border-color .25s;
+}
+
+.tab-btn:hover { background: rgba(255,255,255,0.07); }
+
+.tab-btn.active {
+background: var(--accent);
+border-color: var(--accent);
+}
+
+.tab-num {
+color: var(--grey);
+font-size: .7rem;
+}
+
+.tab-btn.active .tab-num { color: rgba(255,255,255,0.5); }
+
+
+.mobile-tabs {
+display: none;
+border-bottom: 1px solid var(--border);
+margin: 0 -2rem;
+padding: 0 2rem;
+}
+
+.mob-tab {
+background: none;
+border: none;
+border-bottom: 4px solid transparent;
+color: rgba(255,255,255,0.5);
+font-family: var(--font-body);
+font-size: .625rem;
+font-weight: 700;
+letter-spacing: 2px;
+padding: 1rem .75rem;
+cursor: pointer;
+margin-right: 1.5rem;
+transition: color .2s, border-color .2s;
+}
+
+.mob-tab:hover { color: var(--white); }
+.mob-tab.active { color: var(--white); border-bottom-color: var(--accent); }
+
+
+.stats-section {
+display: grid;
+grid-template-columns: repeat(4, 1fr);
+gap: 1rem;
+margin-top: 2rem;
+}
+
+.stat-card {
+display: flex;
+flex-direction: column;
+gap: .5rem;
+padding: 1.25rem 1.5rem;
+border: 1px solid var(--border);
+}
+
+.stat-label {
+font-size: .625rem;
+font-weight: 700;
+letter-spacing: 2px;
+color: var(--grey);
+}
+
+.stat-value {
+font-family: var(--font-head);
+font-size: clamp(1.25rem, 3vw, 1.75rem);
+letter-spacing: 1px;
+}
+
+
+@media (max-width: 900px) {
+.planet-section {
+grid-template-columns: 1fr;
+grid-template-rows: auto auto;
+text-align: center;
+padding-top: 2rem;
+min-height: auto;
+}
+
+.planet-info {
+display: grid;
+grid-template-columns: 1fr 1fr;
+grid-template-areas:
+"name tabs"
+"desc tabs"
+"source tabs";
+gap: 1rem;
+align-items: start;
+text-align: left;
+}
+
+.planet-name { grid-area: name; }
+.planet-desc { grid-area: desc; max-width: 100%; }
+.planet-source{ grid-area: source; }
+.tab-buttons { grid-area: tabs; }
+
+.planet-img { width: 200px; height: 200px; }
+.stats-section { grid-template-columns: repeat(2,1fr); }
+}
+
+
+@media (max-width: 560px) {
+.navbar { padding: 0 1.5rem; }
+
+
+.hamburger { display: flex; }
+
+.nav-links {
+display: none;
+position: fixed;
+inset: 68px 0 0 0;
+background: var(--bg);
+flex-direction: column;
+align-items: flex-start;
+padding: 1.5rem;
+gap: 0;
+border-top: 1px solid var(--border);
+overflow-y: auto;
+z-index: 100;
+}
+
+.nav-links.open { display: flex; }
+
+.nav-item {
+width: 100%;
+padding: 1.1rem 0;
+font-size: .8rem;
+border-bottom: 1px solid var(--border);
+color: var(--white);
+}
+
+.nav-item .dot { display: block; }
+
+.tab-buttons { display: none; }
+.mobile-tabs { display: flex; }
+
+.planet-section {
+grid-template-columns: 1fr;
+padding-top: 0;
+}
+
+.planet-info {
+display: flex;
+flex-direction: column;
+text-align: center;
+align-items: center;
+}
+
+.planet-desc { max-width: 100%; }
+.planet-img { width: 170px; height: 170px; }
+
+.stats-section { grid-template-columns: 1fr; }
+
+.stat-card {
+flex-direction: row;
+justify-content: space-between;
+align-items: center;
+padding: .8rem 1.5rem;
+}
+}
+</style>
+
+<header>
+<p class="logo">THE PLANETS</p>
+<nav>
+<a href="#" onclick="changePlanet('mercury')">MERCURY</a>
+<a href="#" onclick="changePlanet('venus')">VENUS</a>
+<a href="#" onclick="changePlanet('earth')" class="active">EARTH</a>
+<a href="#" onclick="changePlanet('mars')">MARS</a>
+<a href="#" onclick="changePlanet('jupiter')">JUPITER</a>
+<a href="#" onclick="changePlanet('saturn')">SATURN</a>
+<a href="#" onclick="changePlanet('uranus')">URANUS</a>
+<a href="#" onclick="changePlanet('neptune')">NEPTUNE</a>
+</nav>
+</header>
+
+<main>
+<div class="planet-image-area">
+<img id="planetImg"
+src="https://i.pinimg.com/1200x/5f/a4/15/5fa41589e831612dfd63d2591198c4e7.jpg"
+alt="Planet" />
+</div>
+
+<div class="planet-info">
+<h1 id="planetName">EARTH</h1>
+<p id="planetDesc">Third planet from the Sun and the only known planet to harbor life.</p>
+<p class="source">Source: <a id="wikiLink" href="https://en.wikipedia.org/wiki/Earth" target="_blank">Wikipedia</a></p>
+
+<div class="tabs">
+<button onclick="changeTab('overview')" id="btn-overview" class="tab-btn">
+<span>01</span> OVERVIEW
+</button>
+<button onclick="changeTab('structure')" id="btn-structure" class="tab-btn">
+<span>02</span> INTERNAL STRUCTURE
+</button>
+<button onclick="changeTab('geology')" id="btn-geology" class="tab-btn">
+<span>03</span> SURFACE GEOLOGY
+</button>
+</div>
+</div>
+</main>
+
+<section class="stats">
+<div class="stat-box">
+<p class="stat-label">ROTATION TIME</p>
+<p class="stat-value" id="statRotation">0.99 DAYS</p>
+</div>
+<div class="stat-box">
+<p class="stat-label">REVOLUTION TIME</p>
+<p class="stat-value" id="statRevolution">365.26 DAYS</p>
+</div>
+<div class="stat-box">
+<p class="stat-label">RADIUS</p>
+<p class="stat-value" id="statRadius">6,371 KM</p>
+</div>
+<div class="stat-box">
+<p class="stat-label">AVERAGE TEMP.</p>
+<p class="stat-value" id="statTemp">16°C</p>
+</div>
+</section>
+
+<script>
+var planets = {
+mercury: {
+name: "MERCURY", color: "#def4fc",
+overview: "Mercury is the smallest planet in the Solar System and the closest to the Sun. Its orbit around the Sun takes 87.97 Earth days.",
+structure: "Mercury has a solid silicate crust and mantle overlying a large iron core. Its core is thought to generate a weak magnetic field.",
+geology: "Mercury's surface looks like the Moon — covered with craters and plains. It has been geologically inactive for billions of years.",
+image: "https://i.pinimg.com/736x/ec/d8/00/ecd8009f1daa0093ea00ed6ecafa6012.jpg",
+wiki: "https://en.wikipedia.org/wiki/Mercury_(planet)",
+rotation: "58.6 DAYS", revolution: "87.97 DAYS", radius: "2,439.7 KM", temp: "430°C"
+},
+venus: {
+name: "VENUS", color: "#f7cc7f",
+overview: "Venus is the second planet from the Sun and the hottest planet. It rotates backwards compared to most planets.",
+structure: "Venus has a similar structure to Earth: an iron core, a rocky mantle, and a solid crust.",
+geology: "Venus is covered in volcanoes and lava plains. Its thick atmosphere traps heat, making the surface extremely hot.",
+image: "https://i.pinimg.com/1200x/00/92/0f/00920f6c8a440416c9ba3ffca76faad2.jpg",
+wiki: "https://en.wikipedia.org/wiki/Venus",
+rotation: "243 DAYS", revolution: "224.7 DAYS", radius: "6,051.8 KM", temp: "471°C"
+},
+earth: {
+name: "EARTH", color: "#545bfe",
+overview: "Third planet from the Sun and the only known planet to harbor life. About 29.2% of Earth's surface is land with remaining 70.8% covered with water.",
+structure: "Earth has four main layers: the crust, the mantle, the outer core (liquid iron), and the inner core (solid iron).",
+geology: "Earth's surface is always changing due to plate tectonics. It has mountains, oceans, volcanoes, and diverse ecosystems.",
+image: "https://i.pinimg.com/1200x/5f/a4/15/5fa41589e831612dfd63d2591198c4e7.jpg",
+wiki: "https://en.wikipedia.org/wiki/Earth",
+rotation: "0.99 DAYS", revolution: "365.26 DAYS", radius: "6,371 KM", temp: "16°C"
+},
+mars: {
+name: "MARS", color: "#ff6a45",
+overview: "Mars is the fourth planet, often called the Red Planet. It has the tallest volcano in the Solar System — Olympus Mons.",
+structure: "Mars has a dense iron core, a rocky mantle, and a thin crust. Its core is no longer active, so Mars has no magnetic field.",
+geology: "Mars has a dry surface covered with red dust, craters, and ancient volcanoes. Olympus Mons is 21 km tall.",
+image: "https://i.pinimg.com/736x/e0/be/a0/e0bea09fd3261b3c7c8287c29c8a54f0.jpg",
+wiki: "https://en.wikipedia.org/wiki/Mars",
+rotation: "1.03 DAYS", revolution: "1.88 YEARS", radius: "3,389.5 KM", temp: "-28°C"
+},
+jupiter: {
+name: "JUPITER", color: "#ecad7a",
+overview: "Jupiter is the largest planet — so big that all other planets could fit inside it. It is a gas giant with no solid surface.",
+structure: "Jupiter has a small rocky core surrounded by metallic hydrogen, then regular hydrogen gas. There is no solid ground.",
+geology: "Jupiter's Great Red Spot is a storm bigger than Earth that has been raging for over 350 years.",
+image: "https://i.pinimg.com/1200x/97/c7/2d/97c72dc14ce871cf302e0778c94f6edd.jpg",
+wiki: "https://en.wikipedia.org/wiki/Jupiter",
+rotation: "9.93 HOURS", revolution: "11.86 YEARS", radius: "69,911 KM", temp: "-108°C"
+},
+saturn: {
+name: "SATURN", color: "#fccb6b",
+overview: "Saturn is the sixth planet, famous for its beautiful ring system made of ice and rock.",
+structure: "Saturn has a rocky core surrounded by metallic hydrogen and thick gas. It is the least dense planet — it could float on water!",
+geology: "Saturn's rings stretch 282,000 km wide but are only about 100 metres thick. They are made of billions of ice and rock pieces.",
+image: "https://i.pinimg.com/736x/97/67/4a/97674af272e30c2dae797179d214b428.jpg",
+wiki: "https://en.wikipedia.org/wiki/Saturn",
+rotation: "10.8 HOURS", revolution: "29.46 YEARS", radius: "58,232 KM", temp: "-138°C"
+},
+uranus: {
+name: "URANUS", color: "#65f0d5",
+overview: "Uranus is the seventh planet. It rotates on its side with a 98-degree tilt. It appears blue-green due to methane in its atmosphere.",
+structure: "Uranus has a rocky core surrounded by icy slush (water, ammonia, methane), then a thick atmosphere of hydrogen and helium.",
+geology: "Uranus has no solid surface. Its atmosphere gives it a smooth, pale cyan look with very few visible features.",
+image: "https://i.pinimg.com/1200x/54/76/4f/54764fc35cc2224c24d8d060920de290.jpg",
+wiki: "https://en.wikipedia.org/wiki/Uranus",
+rotation: "17.2 HOURS", revolution: "84 YEARS", radius: "25,362 KM", temp: "-195°C"
+},
+neptune: {
+name: "NEPTUNE", color: "#497efa",
+overview: "Neptune is the farthest planet. It has the strongest winds in the Solar System — up to 2,100 km/h — and appears deep blue.",
+structure: "Neptune has a rocky core surrounded by water, ammonia, and methane ices, with a thick atmosphere of hydrogen and helium.",
+geology: "Neptune has no solid surface. Its blue colour comes from methane. It has a large storm called the Great Dark Spot.",
+image: "https://i.pinimg.com/736x/46/53/94/4653944d6595e5c653aa6469ecd589c4.jpg",
+wiki: "https://en.wikipedia.org/wiki/Neptune",
+rotation: "16.08 HOURS", revolution: "164.79 YEARS", radius: "24,622 KM", temp: "-201°C"
+}
+};
+
+var currentPlanet = "earth";
+var currentTab = "overview";
+
+updatePage();
+
+function changePlanet(planetName) {
+currentPlanet = planetName;
+currentTab = "overview";
+updatePage();
+}
+
+function changeTab(tabName) {
+currentTab = tabName;
+updatePage();
+}
+
+function updatePage() {
+var p = planets[currentPlanet];
+
+document.getElementById("planetName").textContent = p.name;
+document.getElementById("planetDesc").textContent = p[currentTab];
+document.getElementById("wikiLink").href = p.wiki;
+document.getElementById("statRotation").textContent = p.rotation;
+document.getElementById("statRevolution").textContent = p.revolution;
+document.getElementById("statRadius").textContent = p.radius;
+document.getElementById("statTemp").textContent = p.temp;
+document.getElementById("planetImg").src = p.image;
+
+
+var buttons = document.querySelectorAll(".tab-btn");
+for (var i = 0; i < buttons.length; i++) {
+buttons[i].style.background = "transparent";
+buttons[i].style.borderColor = "rgba(255,255,255,0.3)";
+}
+
+
+var activeBtn = document.getElementById("btn-" + currentTab);
+activeBtn.style.background = p.color;
+activeBtn.style.borderColor = p.color;
+
+
+var navLinks = document.querySelectorAll("nav a");
+for (var j = 0; j < navLinks.length; j++) {
+navLinks[j].classList.remove("active");
+if (navLinks[j].textContent === p.name) {
+navLinks[j].classList.add("active");
+}
+}
+}
+</script>
+</body>
+</html>
